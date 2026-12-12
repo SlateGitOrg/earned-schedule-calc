@@ -1,0 +1,9 @@
+/.tmp/
+/.venv/
+/out/
+/data/
+/dist/
+__pycache__/
+/.pytest_cache/
+/.ruff_cache/
+*.egg-info/

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "earned-schedule-calc"
+version = "0.1.0"
+description = "Earned Schedule for EPC project controls in a live-formula Excel workbook, backtested on completed jobs."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "earned-schedule-calc contributors" }]
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "formulas>=1.2",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+earned-schedule-calc = "earned_schedule_calc.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/earned_schedule_calc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
